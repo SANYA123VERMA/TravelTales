@@ -11,7 +11,7 @@ const Notifications = () => {
 
   const fetchNotifications = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/notifications', {
+      const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/notifications', {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -32,7 +32,7 @@ const Notifications = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/notifications/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/notifications/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -47,7 +47,7 @@ const Notifications = () => {
     if (notifications.length === 0) return;
     setActionLoading(true);
     try {
-      await axios.delete('http://localhost:5000/api/notifications', {
+      await axios.delete((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/notifications', {
         headers: {
           Authorization: `Bearer ${token}`,
         },

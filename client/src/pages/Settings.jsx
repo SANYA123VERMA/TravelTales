@@ -29,7 +29,7 @@ const Settings = () => {
         setCountries([]);
       }
       if (user.profileImage) {
-        setPreviewUrl(`http://localhost:5000${user.profileImage}`);
+        setPreviewUrl(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${user.profileImage}`);
       }
     }
   }, [user]);
@@ -88,7 +88,7 @@ const Settings = () => {
       }
 
       const response = await axios.put(
-        'http://localhost:5000/api/users/profile',
+        (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/users/profile',
         formData,
         {
           headers: {

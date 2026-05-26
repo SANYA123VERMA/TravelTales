@@ -23,7 +23,7 @@ const ForgotPassword = () => {
     setDemoResetUrl('');
 
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/forgot-password', { email });
+      const response = await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/auth/forgot-password', { email });
       setSuccess(response.data.message || 'Password reset link generated!');
       if (response.data.resetUrl) {
         // Capture demo reset URL to assist user in local testing

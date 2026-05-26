@@ -32,7 +32,7 @@ const Dashboard = () => {
     if (!user) return;
     setLoading(true);
     try {
-      const response = await axios.get(`http://localhost:5000/api/users/${user.username}`);
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/users/${user.username}`);
       const userTales = response.data.tales || [];
       setTales(userTales);
       
@@ -63,7 +63,7 @@ const Dashboard = () => {
     }
 
     try {
-      await axios.delete(`http://localhost:5000/api/tales/${id}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${id}`);
       // Reload tales list
       fetchUserTales();
     } catch (err) {

@@ -99,7 +99,7 @@ const CreateTale = () => {
     }
     setAiLoading(true);
     try {
-      const response = await axios.post('http://localhost:5000/api/ai/caption', {
+      const response = await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/ai/caption', {
         location: formData.location,
         country: formData.country,
         category: formData.category,
@@ -122,7 +122,7 @@ const CreateTale = () => {
     }
     setAiLoading(true);
     try {
-      const response = await axios.post('http://localhost:5000/api/ai/summary', {
+      const response = await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/ai/summary', {
         title: formData.title,
         location: formData.location || 'Local',
         country: formData.country || 'Local',
@@ -147,7 +147,7 @@ const CreateTale = () => {
     setBeautifyLoading(true);
     setBeautifyResult('');
     try {
-      const response = await axios.post('http://localhost:5000/api/ai/beautify', {
+      const response = await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/ai/beautify', {
         text: formData.description
       });
       setBeautifyResult(response.data.beautified);
@@ -218,7 +218,7 @@ const CreateTale = () => {
         data.append('images', img);
       });
 
-      await axios.post('http://localhost:5000/api/tales', data, {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/tales', data, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

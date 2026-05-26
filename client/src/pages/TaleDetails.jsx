@@ -43,7 +43,7 @@ const TaleDetails = () => {
     try {
       setLoading(true);
       // Pass logged in userId if any to verify isLiked/isFavorited
-      const response = await axios.get(`http://localhost:5000/api/tales/${id}`, {
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${id}`, {
         params: user ? { userId: user.id } : {},
       });
       setTale(response.data);
@@ -61,7 +61,7 @@ const TaleDetails = () => {
   const fetchWeather = async (locName) => {
     setWeatherLoading(true);
     try {
-      const response = await axios.get('http://localhost:5000/api/weather', {
+      const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/weather', {
         params: { location: locName },
       });
       setWeather(response.data);
@@ -82,7 +82,7 @@ const TaleDetails = () => {
       return;
     }
     try {
-      const response = await axios.post(`http://localhost:5000/api/tales/${id}/like`);
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${id}/like`);
       setTale(prev => ({
         ...prev,
         isLiked: response.data.liked,
@@ -102,7 +102,7 @@ const TaleDetails = () => {
       return;
     }
     try {
-      const response = await axios.post(`http://localhost:5000/api/tales/${id}/favorite`);
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${id}/favorite`);
       setTale(prev => ({
         ...prev,
         isFavorited: response.data.favorited,
@@ -117,7 +117,7 @@ const TaleDetails = () => {
     if (!commentText.trim()) return;
 
     try {
-      const response = await axios.post(`http://localhost:5000/api/tales/${id}/comment`, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${id}/comment`, {
         comment: commentText,
       });
       setComments(prev => [response.data, ...prev]);
@@ -137,7 +137,7 @@ const TaleDetails = () => {
   const handleDeleteComment = async (commentId) => {
     if (!window.confirm('Delete comment permanently?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/comments/${commentId}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/comments/${commentId}`);
       setComments(prev => prev.filter(c => c.id !== commentId));
       setTale(prev => ({
         ...prev,
@@ -225,7 +225,7 @@ const TaleDetails = () => {
   const getImageUrl = (imgUrl) => {
     if (!imgUrl) return 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80';
     if (imgUrl.startsWith('http')) return imgUrl;
-    return `http://localhost:5000${imgUrl}`;
+    return `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${imgUrl}`;
   };
 
   const handleNextImage = () => {
@@ -497,7 +497,7 @@ const TaleDetails = () => {
             {user ? (
               <form onSubmit={handlePostComment} className="flex space-x-3 items-start">
                 <img
-                  src={user.profileImage ? `http://localhost:5000${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+                  src={user.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                   alt={user.username}
                   className="w-9 h-9 rounded-full object-cover border"
                 />
@@ -526,7 +526,7 @@ const TaleDetails = () => {
                 comments.map((comment) => (
                   <div key={comment.id} className="flex space-x-3 items-start group">
                     <img
-                      src={comment.user?.profileImage ? `http://localhost:5000${comment.user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+                      src={comment.user?.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${comment.user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                       alt={comment.user?.username}
                       className="w-8 h-8 rounded-full object-cover border"
                     />
@@ -630,7 +630,7 @@ const TaleDetails = () => {
           {/* Author info box */}
           <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-sm transition-colors duration-300 flex items-center space-x-4">
             <img
-              src={tale.user?.profileImage ? `http://localhost:5000${tale.user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+              src={tale.user?.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${tale.user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
               alt={tale.user?.username}
               className="w-12 h-12 rounded-full object-cover border border-slate-200 shadow-sm"
             />

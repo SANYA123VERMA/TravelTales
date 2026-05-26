@@ -60,7 +60,7 @@ const EditTale = () => {
     const fetchTale = async () => {
       try {
         setLoading(true);
-        const response = await axios.get(`http://localhost:5000/api/tales/${id}`);
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${id}`);
         const tale = response.data;
         
         setFormData({
@@ -159,7 +159,7 @@ const EditTale = () => {
     setBeautifyLoading(true);
     setBeautifyResult('');
     try {
-      const response = await axios.post('http://localhost:5000/api/ai/beautify', {
+      const response = await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/ai/beautify', {
         text: formData.description
       });
       setBeautifyResult(response.data.beautified);
@@ -230,7 +230,7 @@ const EditTale = () => {
         data.append('images', img);
       });
 
-      await axios.put(`http://localhost:5000/api/tales/${id}`, data, {
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${id}`, data, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -380,7 +380,7 @@ const EditTale = () => {
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                       {existingImages.map((img, idx) => (
                         <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border">
-                          <img src={img.startsWith('http') ? img : `http://localhost:5000${img}`} alt="Current" className="w-full h-full object-cover" />
+                          <img src={img.startsWith('http') ? img : `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${img}`} alt="Current" className="w-full h-full object-cover" />
                           <button
                             type="button"
                             onClick={() => handleRemoveExistingImage(idx)}

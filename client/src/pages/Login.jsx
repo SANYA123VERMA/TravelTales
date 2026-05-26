@@ -33,12 +33,16 @@ const Login = () => {
 
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/login', formData);
+      const response = await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/auth/login', formData);
       login(response.data);
       navigate(from, { replace: true });
     } catch (err) {
       console.error(err);
-      setError(err.response?.data?.message || 'Login failed. Please verify credentials.');
+      if (!err.response) {
+        setError('Cannot connect to the backend server. Please verify if the backend is running and VITE_API_URL is configured correctly.');
+      } else {
+        setError(err.response.data?.message || 'Login failed. Please verify credentials.');
+      }
     } finally {
       setLoading(false);
     }

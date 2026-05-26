@@ -140,7 +140,7 @@ const Profile = () => {
     try {
       setLoading(true);
       const currentUserIdParam = currentUser ? `?currentUserId=${currentUser.id}` : '';
-      const response = await axios.get(`http://localhost:5000/api/users/${username}${currentUserIdParam}`);
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/users/${username}${currentUserIdParam}`);
       setProfile(response.data);
       setEditBio(response.data.bio || '');
       
@@ -157,7 +157,7 @@ const Profile = () => {
   const fetchFavorites = async () => {
     setFavoritesLoading(true);
     try {
-      const response = await axios.get('http://localhost:5000/api/users/profile/favorites');
+      const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/users/profile/favorites');
       setFavorites(response.data);
     } catch (error) {
       console.error('Error fetching favorites:', error);
@@ -219,7 +219,7 @@ const Profile = () => {
     setUpdateLoading(true);
     try {
       const response = await axios.put(
-        'http://localhost:5000/api/users/profile',
+        (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/users/profile',
         { bio: editBio }
       );
       updateUser({ bio: response.data.bio });
@@ -239,7 +239,7 @@ const Profile = () => {
     }
     setFollowLoading(true);
     try {
-      const response = await axios.post(`http://localhost:5000/api/users/${profile.id}/follow`);
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/users/${profile.id}/follow`);
       setProfile(prev => ({
         ...prev,
         isFollowing: response.data.isFollowing,
@@ -325,7 +325,7 @@ const Profile = () => {
           {/* Profile Picture */}
           <div className="relative flex-shrink-0">
             <img
-              src={profile.profileImage ? `http://localhost:5000${profile.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+              src={profile.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${profile.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
               alt={profile.username}
               className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-teal-500/20 shadow-md"
             />

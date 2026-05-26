@@ -44,7 +44,7 @@ const ResetPassword = () => {
     setSuccess('');
 
     try {
-      const response = await axios.post(`http://localhost:5000/api/auth/reset-password/${token}`, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/reset-password/${token}`, {
         password,
       });
       setSuccess(response.data.message || 'Password reset successfully!');

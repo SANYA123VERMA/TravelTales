@@ -14,7 +14,7 @@ const Home = () => {
   useEffect(() => {
     const fetchTrending = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/tales/trending');
+        const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/tales/trending');
         setTrendingTales(response.data);
       } catch (error) {
         console.error('Error fetching trending tales:', error);

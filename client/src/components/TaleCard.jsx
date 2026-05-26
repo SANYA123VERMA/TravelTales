@@ -21,7 +21,7 @@ const TaleCard = ({ tale, onLikeToggle, onFavoriteToggle }) => {
   const getImageUrl = (imgUrl) => {
     if (!imgUrl) return 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80';
     if (imgUrl.startsWith('http')) return imgUrl;
-    return `http://localhost:5000${imgUrl}`;
+    return `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${imgUrl}`;
   };
 
   const handleNextImage = (e) => {
@@ -41,7 +41,7 @@ const TaleCard = ({ tale, onLikeToggle, onFavoriteToggle }) => {
       return;
     }
     try {
-      const response = await axios.post(`http://localhost:5000/api/tales/${tale.id}/like`);
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${tale.id}/like`);
       if (onLikeToggle) {
         onLikeToggle(tale.id, response.data.liked, response.data.likesCount);
       }
@@ -57,7 +57,7 @@ const TaleCard = ({ tale, onLikeToggle, onFavoriteToggle }) => {
       return;
     }
     try {
-      const response = await axios.post(`http://localhost:5000/api/tales/${tale.id}/favorite`);
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/tales/${tale.id}/favorite`);
       if (onFavoriteToggle) {
         onFavoriteToggle(tale.id, response.data.favorited);
       }
@@ -168,7 +168,7 @@ const TaleCard = ({ tale, onLikeToggle, onFavoriteToggle }) => {
             {/* User Info */}
             <div className="flex items-center space-x-2">
               <img
-                src={tale.user?.profileImage ? `http://localhost:5000${tale.user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+                src={tale.user?.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${tale.user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                 alt={tale.user?.username}
                 className="w-6 h-6 rounded-full object-cover border border-slate-200 dark:border-slate-700"
               />

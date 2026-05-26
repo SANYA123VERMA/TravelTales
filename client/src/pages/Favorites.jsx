@@ -13,7 +13,7 @@ const Favorites = () => {
     const fetchFavorites = async () => {
       try {
         setLoading(true);
-        const response = await axios.get('http://localhost:5000/api/users/profile/favorites');
+        const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/users/profile/favorites');
         setFavorites(response.data);
       } catch (error) {
         console.error('Error fetching favorites:', error);

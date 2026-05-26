@@ -68,7 +68,7 @@ const Navbar = () => {
 
     const fetchNotificationCount = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/notifications');
+        const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/notifications');
         setNotificationsCount(response.data.length);
       } catch (err) {
         console.error('Error fetching notifications in navbar:', err);
@@ -167,7 +167,7 @@ const Navbar = () => {
               <div className="relative group">
                 <button className="flex items-center space-x-2 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                   <img
-                    src={user.profileImage ? `http://localhost:5000${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+                    src={user.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                     alt={user.username}
                     className="w-8 h-8 rounded-full object-cover border-2 border-teal-500 shadow-sm"
                   />
@@ -291,7 +291,7 @@ const Navbar = () => {
                     className="flex items-center space-x-3 px-3"
                   >
                     <img
-                      src={user.profileImage ? `http://localhost:5000${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+                      src={user.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                       alt={user.username}
                       className="w-10 h-10 rounded-full object-cover border-2 border-teal-500 shadow-sm"
                     />

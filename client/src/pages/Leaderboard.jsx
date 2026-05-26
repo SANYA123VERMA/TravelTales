@@ -11,7 +11,7 @@ const Leaderboard = () => {
   useEffect(() => {
     const fetchLeaderboard = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/users/profile/leaderboard');
+        const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/users/profile/leaderboard');
         setUsers(response.data);
       } catch (err) {
         console.error('Error fetching leaderboard:', err);
@@ -103,7 +103,7 @@ const Leaderboard = () => {
                     </div>
 
                     <img
-                      src={user.profileImage ? `http://localhost:5000${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+                      src={user.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                       alt={user.username}
                       className="w-16 h-16 rounded-full object-cover border-4 border-white dark:border-slate-900 shadow-md group-hover:scale-105 transition-transform"
                     />
@@ -163,7 +163,7 @@ const Leaderboard = () => {
                         </span>
 
                         <img
-                          src={user.profileImage ? `http://localhost:5000${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
+                          src={user.profileImage ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${user.profileImage}` : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'}
                           alt={user.username}
                           className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-slate-800 shadow-sm"
                         />
